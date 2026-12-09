@@ -1,38 +1,56 @@
 # b4aadmark
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Premium Next.js recreation of [B4A ADMARK](https://b4aadmark.com) — advertisement & marketing, To-Let advertising, and digital billboard campaign categories for Lahore.
 
-## Getting Started
+## Stack
 
-First, run the development server:
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS 4
+- Lucide icons
+
+## Develop
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Contact form
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The form validates input and only returns success when delivery is configured.
 
-## Learn More
+Copy `.env.example` to `.env.local` and set one of:
 
-To learn more about Next.js, take a look at the following resources:
+- `RESEND_API_KEY` (+ optional `CONTACT_EMAIL_FROM`, `CONTACT_EMAIL_TO`)
+- `CONTACT_WEBHOOK_URL` (POST JSON payload)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Without configuration, submissions return HTTP 503 with a clear message and mail/phone links.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Pages (matches archived sitemap)
 
-## Deploy on Vercel
+| Route | Purpose |
+| --- | --- |
+| `/` | Brand landing, hero, services preview |
+| `/home` | Billboard campaign categories |
+| `/services` | To-Let advertising services |
+| `/about` | Company, mission, team |
+| `/contact` | Details + contact form |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+SEO: per-page metadata, `sitemap.xml`, `robots.txt`, Organization JSON-LD.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Assets
+
+- `public/logo.avif` — official logo
+- `public/banner.avif` — hero banner
+
+Team member photos from the original Hostinger/Zyro site were not recoverable while the live domain was parked; the About page uses initials placeholders until originals are provided.
+
+## Production
+
+```bash
+npm run build
+npm run start
+```
